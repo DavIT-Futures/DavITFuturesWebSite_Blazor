@@ -100,4 +100,30 @@ public class SiteStateTests
         Assert.Equal("pl", js.LastArgs![0]);
         Assert.Equal(2, changedCount);
     }
+
+    private sealed class FailingHttpMessageHandler(HttpStatusCode statusCode) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(new HttpResponseMessage(statusCode));
+    }
+
+    [Fact]
+    public async Task SetLanguageAsync_WhenHttpRequestFailsAndContentIsNull_SetsErrorMessageAndNotifies()
+    {
+        using var handler = new FailingHttpMessageHandler(HttpStatusCode.InternalServerError);
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new RecordingJsRuntime();
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        await Assert.ThrowsAsync<HttpRequestException>(() => state.SetLanguageAsync("de"));
+
+        Assert.Null(state.Content);
+        Assert.Equal("en", state.Language);
+        Assert.NotNull(state.ErrorMessage);
+        Assert.Contains("de", state.ErrorMessage);
+        Assert.Equal(1, changedCount);
+        Assert.Null(js.LastIdentifier);
+    }
 }
