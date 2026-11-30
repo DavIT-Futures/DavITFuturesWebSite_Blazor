@@ -126,4 +126,46 @@ public class SiteStateTests
         Assert.Equal(1, changedCount);
         Assert.Null(js.LastIdentifier);
     }
+
+    private sealed class ConfiguredJsRuntime(string theme, string? savedLanguage) : IJSRuntime
+    {
+        public List<string> InvokedIdentifiers { get; } = [];
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args)
+            => InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args)
+        {
+            InvokedIdentifiers.Add(identifier);
+            object? result = identifier switch
+            {
+                "davit.getTheme" => theme,
+                "davit.getLanguage" => savedLanguage,
+                _ => default(TValue)
+            };
+            return ValueTask.FromResult((TValue)result!);
+        }
+    }
+
+    [Fact]
+    public async Task InitializeAsync_LoadsSavedThemeAndSupportedLanguageFromJsRuntime()
+    {
+        const string payload = """{"meta":{"title":"DavIT Futures PL","description":"Inżynieria oprogramowania"}}""";
+        using var handler = new StubHttpMessageHandler(payload);
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new ConfiguredJsRuntime(theme: "light", savedLanguage: "pl");
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        await state.InitializeAsync();
+
+        Assert.Equal("light", state.Theme);
+        Assert.Equal("pl", state.Language);
+        Assert.NotNull(state.Content);
+        Assert.Equal("DavIT Futures PL", state.Content!.Meta.Title);
+        Assert.Null(state.ErrorMessage);
+        Assert.Equal(1, changedCount);
+        Assert.Equal(["davit.getTheme", "davit.getLanguage", "davit.setLanguage"], js.InvokedIdentifiers);
+    }
 }
