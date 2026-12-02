@@ -168,4 +168,24 @@ public class SiteStateTests
         Assert.Equal(1, changedCount);
         Assert.Equal(["davit.getTheme", "davit.getLanguage", "davit.setLanguage"], js.InvokedIdentifiers);
     }
+
+    [Fact]
+    public async Task InitializeAsync_UnsupportedSavedLanguage_FallsBackToEnglish()
+    {
+        const string payload = """{"meta":{"title":"DavIT Futures EN","description":"Software engineering"}}""";
+        using var handler = new StubHttpMessageHandler(payload);
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new ConfiguredJsRuntime(theme: "dark", savedLanguage: "fr");
+        var state = new SiteState(http, js);
+
+        await state.InitializeAsync();
+
+        Assert.Equal("dark", state.Theme);
+        Assert.Equal("en", state.Language);
+        Assert.NotNull(state.Content);
+        Assert.Equal("DavIT Futures EN", state.Content!.Meta.Title);
+        Assert.Equal(new Uri("https://davitfutures.test/content/en.json"), handler.LastRequestUri);
+        Assert.Null(state.ErrorMessage);
+        Assert.Equal(["davit.getTheme", "davit.getLanguage", "davit.setLanguage"], js.InvokedIdentifiers);
+    }
 }
