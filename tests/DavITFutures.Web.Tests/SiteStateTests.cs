@@ -188,4 +188,30 @@ public class SiteStateTests
         Assert.Null(state.ErrorMessage);
         Assert.Equal(["davit.getTheme", "davit.getLanguage", "davit.setLanguage"], js.InvokedIdentifiers);
     }
+
+    private sealed class ThrowingJsRuntime : IJSRuntime
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args)
+            => InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args)
+            => throw new InvalidOperationException("JS interop unavailable");
+    }
+
+    [Fact]
+    public async Task InitializeAsync_WhenJsAndFallbackFail_SetsGenericErrorMessageAndDoesNotThrow()
+    {
+        using var handler = new FailingHttpMessageHandler(HttpStatusCode.InternalServerError);
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new ThrowingJsRuntime();
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        await state.InitializeAsync();
+
+        Assert.Null(state.Content);
+        Assert.Equal("Failed to load site content.", state.ErrorMessage);
+        Assert.True(changedCount >= 1);
+    }
 }
