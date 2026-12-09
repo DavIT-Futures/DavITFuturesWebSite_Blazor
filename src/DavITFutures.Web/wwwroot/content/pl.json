@@ -495,6 +495,24 @@
         "image": "img/github/civ.jpg"
       },
       {
+        "name": "Safety Stop: logbook nurkowy",
+        "tags": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Kotlin / Swift",
+          "C / libdivecomputer",
+          "Bluetooth LE",
+          "SQLite",
+          "Supabase"
+        ],
+        "description": "Logbook nurkowy na **Androida** (iOS w drodze), alternatywa dla DiverLog+. Zgrywa nurkowania z **115 komputerów** przez **Bluetooth** (natywny moduł z **libdivecomputer** w C), rysuje profil z prędkością wynurzania, podpowiada miejsce spośród **~20 tys.** miejsc offline, a kopię trzyma na Dysku Google.",
+        "badge": "Aplikacja mobilna / nurkowanie",
+        "language": "TypeScript",
+        "url": "https://github.com/DavIT-Futures/SafetyStop",
+        "image": "img/github/safetystop.jpg"
+      },
+      {
         "name": "TradeChameleon: platforma tradingowa white-label",
         "tags": [
           "Java 25",
