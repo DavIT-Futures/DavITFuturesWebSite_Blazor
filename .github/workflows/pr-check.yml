@@ -1,0 +1,30 @@
+name: PR build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Validate content JSON
+        run: |
+          for f in src/DavITFutures.Web/wwwroot/content/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
+
+      - name: Publish
+        run: dotnet publish src/DavITFutures.Web/DavITFutures.Web.csproj -c Release -o release
+
+      - name: Test
+        run: dotnet test tests/DavITFutures.Web.Tests -c Release
