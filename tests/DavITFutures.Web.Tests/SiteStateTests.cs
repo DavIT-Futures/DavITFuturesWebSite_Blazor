@@ -214,4 +214,37 @@ public class SiteStateTests
         Assert.Equal("Failed to load site content.", state.ErrorMessage);
         Assert.True(changedCount >= 1);
     }
+
+    private sealed class SelectiveHttpMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> responder) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(responder(request));
+    }
+
+    [Fact]
+    public async Task SetLanguageAsync_WhenHttpRequestFailsWithExistingContent_PreservesStateAndLeavesErrorNull()
+    {
+        const string enPayload = """{"meta":{"title":"DavIT Futures EN","description":"Software engineering"}}""";
+        using var handler = new SelectiveHttpMessageHandler(req =>
+            req.RequestUri!.AbsolutePath.EndsWith("/en.json", StringComparison.Ordinal)
+                ? new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(enPayload, Encoding.UTF8, "application/json")
+                }
+                : new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new RecordingJsRuntime();
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        await state.SetLanguageAsync("en");
+        await Assert.ThrowsAsync<HttpRequestException>(() => state.SetLanguageAsync("pl"));
+
+        Assert.Equal("en", state.Language);
+        Assert.NotNull(state.Content);
+        Assert.Equal("DavIT Futures EN", state.Content!.Meta.Title);
+        Assert.Null(state.ErrorMessage);
+        Assert.Equal(1, changedCount);
+    }
 }
