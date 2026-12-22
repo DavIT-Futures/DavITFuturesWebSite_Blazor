@@ -513,6 +513,23 @@
         "image": "img/github/safetystop.jpg"
       },
       {
+        "name": "SplitFree: expense splitting",
+        "tags": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "SQLite",
+          "Supabase",
+          "Realtime sync",
+          "Jest"
+        ],
+        "description": "Free app for **Android** (iOS on the way) to split costs on trips, in a shared flat or going out, an alternative to Splitwise with **no ads** and no daily expense limit. Splits equally, by percent, shares or amounts, shows **who owes whom** in the fewest transfers, handles **foreign currencies** with live and historical rates, works **offline** (SQLite) and syncs shared groups live through **Supabase**.",
+        "badge": "Mobile app / shared expenses",
+        "language": "TypeScript",
+        "url": "https://github.com/DavIT-Futures/SplitFree",
+        "image": "img/github/splitfree.jpg"
+      },
+      {
         "name": "TradeChameleon: white-label trading platform",
         "tags": [
           "Java 25",

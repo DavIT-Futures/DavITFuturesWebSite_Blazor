@@ -513,6 +513,23 @@
         "image": "img/github/safetystop.jpg"
       },
       {
+        "name": "SplitFree: dzielenie wydatków",
+        "tags": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "SQLite",
+          "Supabase",
+          "Synchronizacja na żywo",
+          "Jest"
+        ],
+        "description": "Darmowa aplikacja na **Androida** (iOS w drodze) do dzielenia kosztów na wyjazdach, we wspólnym mieszkaniu czy na mieście, alternatywa dla Splitwise **bez reklam** i bez dziennego limitu wydatków. Dzieli po równo, procentowo, w udziałach lub kwotami, pokazuje **kto komu ile** w najmniejszej liczbie przelewów, obsługuje **obce waluty** z kursem bieżącym i historycznym, działa **offline** (SQLite) i synchronizuje wspólne grupy na żywo przez **Supabase**.",
+        "badge": "Aplikacja mobilna / wspólne wydatki",
+        "language": "TypeScript",
+        "url": "https://github.com/DavIT-Futures/SplitFree",
+        "image": "img/github/splitfree.jpg"
+      },
+      {
         "name": "TradeChameleon: platforma tradingowa white-label",
         "tags": [
           "Java 25",
