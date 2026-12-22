@@ -91,7 +91,13 @@ public record GitHubSection(
     string GitHubUser,
     string ViewProfileLabel,
     string ViewRepoLabel,
-    IReadOnlyList<GitHubRepo> Items);
+    IReadOnlyList<GitHubRepo> Items,
+    GitHubTools? Tools = null);
+
+// Podsumowanie zewnętrznych narzędzi i usług używanych w repozytoriach
+public record GitHubTools(string Title, string Subtitle, string ReposLabel, IReadOnlyList<GitHubTool> Items);
+
+public record GitHubTool(string Name, string Category, string Text, IReadOnlyList<string> Repos);
 
 public record GitHubRepo(
     string Name,

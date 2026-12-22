@@ -640,7 +640,136 @@
       }
     ],
     "title": "GitHub Projects",
-    "gitHubUser": "DavIT-Futures"
+    "gitHubUser": "DavIT-Futures",
+    "tools": {
+      "title": "External tools and services",
+      "subtitle": "What runs in these repositories besides the code itself: from CI/CD and hosting, through the mobile app backend, to third-party APIs. Compiled from workflow files, configuration and code.",
+      "reposLabel": "Repositories",
+      "items": [
+        {
+          "name": "GitHub Actions",
+          "category": "CI/CD",
+          "text": "Build and tests on every push, releases for Windows, Linux and macOS, **nightly AI game runs** (Civ), cron jobs that keep databases alive and refresh data.",
+          "repos": [
+            "Civ 1.5",
+            "Safety Stop",
+            "SplitFree",
+            "TradeChameleon",
+            "DavIT Futures",
+            "N-tier",
+            "PDF Invoice",
+            "Australia 1859",
+            "Fractals",
+            "ASP.NET MVC"
+          ]
+        },
+        {
+          "name": "GitHub Pages",
+          "category": "Hosting",
+          "text": "Static site hosting: this site (**Blazor WASM**), the Civ site in **Astro**, mobile app sites from gh-pages branches, the TradeChameleon guide and the previous MVC site.",
+          "repos": [
+            "DavIT Futures",
+            "Civ 1.5",
+            "Safety Stop",
+            "SplitFree",
+            "TradeChameleon",
+            "ASP.NET MVC"
+          ]
+        },
+        {
+          "name": "GitHub Releases",
+          "category": "Distribution",
+          "text": "Ready-to-download packages: desktop installers and archives (.NET, C++) and Android **APK** files, published automatically from workflows.",
+          "repos": [
+            "Civ 1.5",
+            "Fractals",
+            "Australia 1859",
+            "N-tier",
+            "PDF Invoice",
+            "ASP.NET MVC",
+            "Safety Stop",
+            "SplitFree"
+          ]
+        },
+        {
+          "name": "Expo EAS",
+          "category": "Mobile",
+          "text": "**EAS Build** builds the Android/iOS apps in the cloud, **EAS Update** ships JS fixes without a new store release. Driven from GitHub Actions with an Expo token.",
+          "repos": [
+            "Safety Stop",
+            "SplitFree"
+          ]
+        },
+        {
+          "name": "Supabase",
+          "category": "Backend",
+          "text": "**Postgres**, sign-in and live sync for shared groups. The project is set up by a script from Actions, with custom SMTP for e-mails in SplitFree and a keep-alive query every 3 days.",
+          "repos": [
+            "Safety Stop",
+            "SplitFree"
+          ]
+        },
+        {
+          "name": "Google Cloud",
+          "category": "API",
+          "text": "**Google sign-in** and the **Drive API**: a daily backup of the dive logbook to the user's own Google Drive. Project sites also use **Google Fonts**.",
+          "repos": [
+            "Safety Stop",
+            "SplitFree",
+            "Civ 1.5"
+          ]
+        },
+        {
+          "name": "Maps and geodata",
+          "category": "API",
+          "text": "A **Leaflet** map with **OpenStreetMap** tiles and **Esri World Imagery** satellite; a ~20k dive site database built from **OSM, GeoNames and Wikidata**.",
+          "repos": [
+            "Safety Stop"
+          ]
+        },
+        {
+          "name": "Exchange rates",
+          "category": "API",
+          "text": "Current rates from the **Coinbase Exchange Rates API**, historical ones from **Frankfurter** (ECB and central bank rates), with an offline fallback.",
+          "repos": [
+            "SplitFree"
+          ]
+        },
+        {
+          "name": "DiveCloud",
+          "category": "Integration",
+          "text": "Dive import from **DiverLog+** through DiveCloud, with a workflow that checks the integration still works.",
+          "repos": [
+            "Safety Stop"
+          ]
+        },
+        {
+          "name": "Docker",
+          "category": "Infrastructure",
+          "text": "**Docker Compose** with **PostgreSQL 18** to run the trading platform locally with one command.",
+          "repos": [
+            "TradeChameleon"
+          ]
+        },
+        {
+          "name": "Cloudflare cdnjs",
+          "category": "CDN",
+          "text": "The **highlight.js** library for code highlighting in the technical guide, loaded from Cloudflare's CDN.",
+          "repos": [
+            "TradeChameleon"
+          ]
+        },
+        {
+          "name": "Claude Code",
+          "category": "AI",
+          "text": "AI assistant for work on the code: settings in the repository, working branches checked by separate workflows (screenshots, integration tests).",
+          "repos": [
+            "Safety Stop",
+            "SplitFree"
+          ]
+        }
+      ]
+    }
   },
   "testimonials": {
     "title": "What people say",

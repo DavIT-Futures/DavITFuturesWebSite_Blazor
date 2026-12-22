@@ -1024,6 +1024,15 @@ p { margin: 0; }
 .github-title-link:hover { color: var(--accent-text); }
 .github-desc { flex: 1; margin: 8px 0 16px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
 .github-card-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.github-tools { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border); }
+.github-tools-title { margin: 0 0 6px; font-size: 22px; }
+.github-tools-subtitle { margin: 0 0 22px; max-width: 760px; font-size: 14.5px; line-height: 1.55; color: var(--text-muted); }
+.github-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.github-tool { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.github-tool-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.github-tool h4 { margin: 0; font-size: 15.5px; }
+.github-tool-cat { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-text); white-space: nowrap; }
+.github-tool p { flex: 1; margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 
 /* CV */
 .cv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
@@ -1121,7 +1130,7 @@ p { margin: 0; }
     .stats-strip { grid-template-columns: 1fr; }
     .strip-item + .strip-item { border-left: none; border-top: 1px solid var(--border); }
     .section { padding: 56px 0; }
-    .cards, .cv-cards, .tech-grid, .contact-links, .projects, .github-cards { grid-template-columns: 1fr; }
+    .cards, .cv-cards, .tech-grid, .contact-links, .projects, .github-cards, .github-tools-grid { grid-template-columns: 1fr; }
     .tech-group.wide { grid-column: auto; }
     .about-cards { grid-template-columns: 1fr; }
     .quote { padding: 22px 18px; }

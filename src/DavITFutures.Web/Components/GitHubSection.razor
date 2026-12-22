@@ -64,6 +64,32 @@
                 </a>
             </div>
         }
+
+        @if (Content.GitHub.Tools is { Items.Count: > 0 } tools)
+        {
+            <div class="github-tools">
+                <h3 class="github-tools-title">@tools.Title</h3>
+                <p class="github-tools-subtitle">@tools.Subtitle</p>
+                <div class="github-tools-grid">
+                    @foreach (var tool in tools.Items)
+                    {
+                        <article class="github-tool">
+                            <div class="github-tool-head">
+                                <h4>@tool.Name</h4>
+                                <span class="github-tool-cat">@tool.Category</span>
+                            </div>
+                            <p><Rich Text="@tool.Text" /></p>
+                            <ul class="chips small" aria-label="@tools.ReposLabel">
+                                @foreach (var repo in tool.Repos)
+                                {
+                                    <li>@repo</li>
+                                }
+                            </ul>
+                        </article>
+                    }
+                </div>
+            </div>
+        }
     </div>
 </section>
 
