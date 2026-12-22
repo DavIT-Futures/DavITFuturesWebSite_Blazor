@@ -75,6 +75,10 @@
                     {
                         <article class="github-tool">
                             <div class="github-tool-head">
+                                @if (!string.IsNullOrEmpty(tool.Logo))
+                                {
+                                    <span class="github-tool-logo" style="--logo: url('@tool.Logo')" aria-hidden="true"></span>
+                                }
                                 <h4>@tool.Name</h4>
                                 <span class="github-tool-cat">@tool.Category</span>
                             </div>

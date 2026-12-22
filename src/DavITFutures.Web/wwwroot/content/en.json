@@ -661,7 +661,8 @@
             "Australia 1859",
             "Fractals",
             "ASP.NET MVC"
-          ]
+          ],
+          "logo": "img/tools/actions.svg"
         },
         {
           "name": "GitHub Pages",
@@ -674,7 +675,8 @@
             "SplitFree",
             "TradeChameleon",
             "ASP.NET MVC"
-          ]
+          ],
+          "logo": "img/tools/pages.svg"
         },
         {
           "name": "GitHub Releases",
@@ -689,7 +691,8 @@
             "ASP.NET MVC",
             "Safety Stop",
             "SplitFree"
-          ]
+          ],
+          "logo": "img/tools/releases.svg"
         },
         {
           "name": "Expo EAS",
@@ -698,7 +701,8 @@
           "repos": [
             "Safety Stop",
             "SplitFree"
-          ]
+          ],
+          "logo": "img/tools/expo.svg"
         },
         {
           "name": "Supabase",
@@ -707,7 +711,8 @@
           "repos": [
             "Safety Stop",
             "SplitFree"
-          ]
+          ],
+          "logo": "img/tools/supabase.svg"
         },
         {
           "name": "Google Cloud",
@@ -717,7 +722,8 @@
             "Safety Stop",
             "SplitFree",
             "Civ 1.5"
-          ]
+          ],
+          "logo": "img/tools/google.svg"
         },
         {
           "name": "Maps and geodata",
@@ -725,7 +731,8 @@
           "text": "A **Leaflet** map with **OpenStreetMap** tiles and **Esri World Imagery** satellite; a ~20k dive site database built from **OSM, GeoNames and Wikidata**.",
           "repos": [
             "Safety Stop"
-          ]
+          ],
+          "logo": "img/tools/maps.svg"
         },
         {
           "name": "Exchange rates",
@@ -733,7 +740,8 @@
           "text": "Current rates from the **Coinbase Exchange Rates API**, historical ones from **Frankfurter** (ECB and central bank rates), with an offline fallback.",
           "repos": [
             "SplitFree"
-          ]
+          ],
+          "logo": "img/tools/fx.svg"
         },
         {
           "name": "DiveCloud",
@@ -741,7 +749,8 @@
           "text": "Dive import from **DiverLog+** through DiveCloud, with a workflow that checks the integration still works.",
           "repos": [
             "Safety Stop"
-          ]
+          ],
+          "logo": "img/tools/divecloud.svg"
         },
         {
           "name": "Docker",
@@ -749,15 +758,8 @@
           "text": "**Docker Compose** with **PostgreSQL 18** to run the trading platform locally with one command.",
           "repos": [
             "TradeChameleon"
-          ]
-        },
-        {
-          "name": "Cloudflare cdnjs",
-          "category": "CDN",
-          "text": "The **highlight.js** library for code highlighting in the technical guide, loaded from Cloudflare's CDN.",
-          "repos": [
-            "TradeChameleon"
-          ]
+          ],
+          "logo": "img/tools/docker.svg"
         },
         {
           "name": "Claude Code",
@@ -766,7 +768,18 @@
           "repos": [
             "Safety Stop",
             "SplitFree"
-          ]
+          ],
+          "logo": "img/tools/claude.svg"
+        },
+        {
+          "name": "Cloudflare",
+          "category": "Zero Trust / CDN",
+          "text": "A private holiday journal site runs on **Cloudflare Pages** and is open only to invited people. Every push to main deploys it automatically from GitHub, and access on a custom subdomain and on branch previews is guarded by **Cloudflare Access (Zero Trust)**: an Allow policy with a list of e-mail addresses, sign-in with a **one-time PIN** sent by e-mail, 24 h sessions. Headers from a _headers file (**X-Robots-Tag: noindex**, Referrer-Policy: no-referrer) and robots.txt keep it out of search engines. In TradeChameleon, Cloudflare's **cdnjs** serves highlight.js for code highlighting in the guide.",
+          "repos": [
+            "Holiday site (private)",
+            "TradeChameleon"
+          ],
+          "logo": "img/tools/cloudflare.svg"
         }
       ]
     }
