@@ -77,7 +77,7 @@
                             <div class="github-tool-head">
                                 @if (!string.IsNullOrEmpty(tool.Logo))
                                 {
-                                    <span class="github-tool-logo" style="--logo: url('@tool.Logo')" aria-hidden="true"></span>
+                                    <span class="github-tool-logo" aria-hidden="true"><i style="-webkit-mask-image: url('@tool.Logo'); mask-image: url('@tool.Logo')"></i></span>
                                 }
                                 <h4>@tool.Name</h4>
                                 <span class="github-tool-cat">@tool.Category</span>

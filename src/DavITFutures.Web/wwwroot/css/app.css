@@ -1035,9 +1035,10 @@ p { margin: 0; }
     flex: none; width: 40px; height: 40px; border-radius: 8px;
     background: var(--surface-2); border: 1px solid var(--border); position: relative;
 }
-.github-tool-logo::after {
-    content: ""; position: absolute; inset: 9px; background: var(--accent-text);
-    -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+.github-tool-logo i {
+    position: absolute; inset: 9px; background: var(--accent-text);
+    -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 .github-tool-cat { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-text); white-space: nowrap; }
 .github-tool p { flex: 1; margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
