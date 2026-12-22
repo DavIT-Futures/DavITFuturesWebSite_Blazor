@@ -90,7 +90,17 @@
                                 <ul>
                                     @foreach (var repo in tool.Repos)
                                     {
-                                        <li><Icon Name="github" Size="14" /> @repo</li>
+                                        <li>
+                                            @if (tools.RepoIcons?.TryGetValue(repo, out var icon) == true)
+                                            {
+                                                <img class="github-tool-app-icon" src="@icon" alt="" width="22" height="22" loading="lazy" />
+                                            }
+                                            else
+                                            {
+                                                <Icon Name="github" Size="14" />
+                                            }
+                                            @repo
+                                        </li>
                                     }
                                 </ul>
                             </div>

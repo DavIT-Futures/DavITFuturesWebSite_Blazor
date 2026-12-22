@@ -781,7 +781,20 @@
           ],
           "logo": "img/tools/cloudflare.svg"
         }
-      ]
+      ],
+      "repoIcons": {
+        "Safety Stop": "img/apps/safetystop.png",
+        "SplitFree": "img/apps/splitfree.png",
+        "Civ 1.5": "img/apps/civ.svg",
+        "TradeChameleon": "img/apps/tradechameleon.svg",
+        "DavIT Futures": "favicon.svg",
+        "N-tier": "img/github/ntier.svg",
+        "PDF Invoice": "img/github/invoice.svg",
+        "Australia 1859": "img/github/australia.jpg",
+        "Fractals": "img/github/fractals.jpg",
+        "ASP.NET MVC": "img/github/mvc.svg",
+        "Strona z wakacji (prywatna)": "img/apps/private.svg"
+      }
     }
   },
   "testimonials": {

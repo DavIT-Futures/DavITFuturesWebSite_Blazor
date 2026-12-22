@@ -95,7 +95,8 @@ public record GitHubSection(
     GitHubTools? Tools = null);
 
 // Podsumowanie zewnętrznych narzędzi i usług używanych w repozytoriach
-public record GitHubTools(string Title, string Subtitle, string ReposLabel, IReadOnlyList<GitHubTool> Items);
+public record GitHubTools(string Title, string Subtitle, string ReposLabel, IReadOnlyList<GitHubTool> Items,
+    IReadOnlyDictionary<string, string>? RepoIcons = null);
 
 public record GitHubTool(string Name, string Category, string Text, IReadOnlyList<string> Repos,
     string? Logo = null);
