@@ -45,12 +45,19 @@ export async function create(canvas, dotnet, data) {
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
     catch { return fail(); }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+    // Rozdzielczość startowa jak dotąd; jeśli przeglądarka nie nadąża, frame() obniża ją stopniowo (najniżej 1).
+    const maxDpr = Math.min(devicePixelRatio, mobile ? 1.5 : 1.75);
+    let dpr = maxDpr;
+    renderer.setPixelRatio(dpr);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Scena prawie się nie rusza, więc mapę cieni liczymy tylko po zmianie (start, uniesienie układu),
+    // a nie w każdej klatce. To był największy koszt: dodatkowy przebieg całej sceny w 2048×2048.
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0, 16, 40);
@@ -226,13 +233,20 @@ export async function create(canvas, dotnet, data) {
         const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
     }
     const plastic = new THREE.MeshStandardMaterial({ color: 0x141517, roughness: 0.55, metalness: 0.1 });
+    // Pudełko z dwiema grupami (boki + wierzch) zamiast sześciu: ten sam wygląd, 3× mniej wywołań rysowania na układ.
+    function chipGeo(w, h, d) {
+        const geo = new THREE.BoxGeometry(w, h, d), idx = Array.from(geo.index.array);
+        geo.setIndex([...idx.slice(0, 12), ...idx.slice(18), ...idx.slice(12, 18)]);
+        geo.clearGroups(); geo.addGroup(0, 30, 0); geo.addGroup(30, 6, 1);
+        return geo;
+    }
     function chip(w, d, h, tex, side = plastic, topRough = 0.5) {
         const topM = new THREE.MeshStandardMaterial({ map: tex, roughness: topRough, metalness: side.metalness });
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, topM, side, side, side]);
+        const m = new THREE.Mesh(chipGeo(w, h, d), [side, topM]);
         m.position.y = h / 2; m.castShadow = true; m.receiveShadow = true; return m;
     }
     function group(x, z, sec, label) { const gr = new THREE.Group(); gr.position.set(x, 0, z); gr.userData = { sec, label }; board.add(gr); return gr; }
-    const pinList = [];
+    const pinList = [], modList = [];
     function pins(gr, s, n, len = 0.18) { const st = s / (n + 1), wid = st * 0.38; for (let i = 1; i <= n; i++) { const o = -s / 2 + i * st; pinList.push([gr, o, -s / 2 - len / 2, wid, len], [gr, o, s / 2 + len / 2, wid, len], [gr, -s / 2 - len / 2, o, len, wid], [gr, s / 2 + len / 2, o, len, wid]); } }
 
     // CPU
@@ -265,7 +279,7 @@ export async function create(canvas, dotnet, data) {
         [-4.4, 4.4].forEach(z => { const latch = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.6, 0.18), new THREE.MeshStandardMaterial({ color: 0xcfd0cc, roughness: 0.5 })); latch.position.set(0, 0.3, z); gr.add(latch); });
         const stick = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.25, 8.2), new THREE.MeshStandardMaterial({ color: 0x0f1411, roughness: 0.6 }));
         stick.position.y = 0.98; stick.castShadow = true; gr.add(stick); hit.push(stick);
-        for (let k = 0; k < 8; k++) [-1, 1].forEach(sd => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.78), plastic); m.position.set(sd * 0.055, 1.08, -3.6 + k * 1.03); gr.add(m); });
+        for (let k = 0; k < 8; k++) [-1, 1].forEach(sd => modList.push([gr, sd * 0.055, -3.6 + k * 1.03]));
         const sp = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.34), new THREE.MeshStandardMaterial({ map: labelTex(["DD4-2007 · " + dimmLabels[i]], 4, 0.8, { bg: "#d9d7cf", fg: "#25262a", big: 0.07, dot: false }), roughness: 0.6 }));
         sp.position.set(0.035, 1.44, 0); sp.rotation.y = Math.PI / 2; gr.add(sp);
         const sp2 = sp.clone(); sp2.position.x = -0.035; sp2.rotation.y = -Math.PI / 2; gr.add(sp2);
@@ -355,9 +369,15 @@ export async function create(canvas, dotnet, data) {
 
     const pinMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xd9b35e, metalness: 1, roughness: 0.28 }), Math.max(1, pinList.length));
     pinMesh.castShadow = true; board.add(pinMesh);
+    // kości pamięci na modułach RAM: jedna siatka instancjonowana zamiast 64 osobnych
+    const modMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), plastic, Math.max(1, modList.length));
+    board.add(modMesh);
     function writePins() {
-        pinList.forEach((p, i) => { const gr = p[0]; dummy.position.set(gr.position.x + p[1], 0.03 + gr.position.y, gr.position.z + p[2]); dummy.rotation.set(0, 0, 0); dummy.scale.set(p[3], 0.05, p[4]); dummy.updateMatrix(); pinMesh.setMatrixAt(i, dummy.matrix); });
+        dummy.rotation.set(0, 0, 0);
+        pinList.forEach((p, i) => { const gr = p[0]; dummy.position.set(gr.position.x + p[1], 0.03 + gr.position.y, gr.position.z + p[2]); dummy.scale.set(p[3], 0.05, p[4]); dummy.updateMatrix(); pinMesh.setMatrixAt(i, dummy.matrix); });
         pinMesh.instanceMatrix.needsUpdate = true;
+        modList.forEach((p, i) => { const gr = p[0]; dummy.position.set(gr.position.x + p[1], 1.08 + gr.position.y, gr.position.z + p[2]); dummy.scale.set(0.05, 0.55, 0.78); dummy.updateMatrix(); modMesh.setMatrixAt(i, dummy.matrix); });
+        modMesh.instanceMatrix.needsUpdate = true;
     }
     writePins();
 
@@ -411,7 +431,10 @@ export async function create(canvas, dotnet, data) {
         for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) best = s.dataset.board; }
         if (best !== activeSec) { activeSec = best; if (best !== "projects") focusP = null; }
     }
-    addEventListener("scroll", track, { passive: true });
+    // przewijanie i ruch myszy tylko zapisują stan; liczenie (układ strony, raycast) raz na klatkę
+    let scrolled = true;
+    const onScroll = () => { scrolled = true; };
+    addEventListener("scroll", onScroll, { passive: true });
     track();
 
     let mx = 0, my = 0;
@@ -426,6 +449,8 @@ export async function create(canvas, dotnet, data) {
     const groupOf = o => { while (o && !(o.userData && o.userData.sec)) o = o.parent; return o; };
     // Canvas leży pod treścią, więc trafienia liczymy z pozycji kursora na całym oknie, gdy pod kursorem nie ma karty.
     const overContent = e => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el !== canvas && !el.classList.contains("board-sec"); };
+    let pendingMove = null;
+    const queueMove = e => { pendingMove = e; };
     function onMove(e) {
         if (overContent(e)) { if (hov) { hov = null; tip.hidden = true; document.body.style.cursor = ""; } return; }
         ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
@@ -449,12 +474,14 @@ export async function create(canvas, dotnet, data) {
             document.getElementById("board-projects")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
         } else document.getElementById("board-" + s)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     }
-    addEventListener("pointermove", onMove, { passive: true });
+    addEventListener("pointermove", queueMove, { passive: true });
     addEventListener("click", onClick);
 
     function resize() {
         const w = innerWidth, h = innerHeight;
+        renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);
+        pMat.uniforms.px.value = dpr;
         camera.aspect = w / h;
         if (narrow()) camera.setViewOffset(w, h, 0, h * 0.2, w, h);
         else camera.setViewOffset(w, h, -w * 0.2, 0, w, h);
@@ -465,12 +492,24 @@ export async function create(canvas, dotnet, data) {
 
     const clock = new THREE.Clock(), tgt = new THREE.Vector3(), deg = Math.PI / 180;
     let raf = 0, visible = !document.hidden;
-    const onVis = () => { visible = !document.hidden; };
+    let perfT = 0, perfN = 0, warm = 1.5;
+    const onVis = () => { visible = !document.hidden; perfT = perfN = 0; warm = 1; clock.getDelta(); };
     document.addEventListener("visibilitychange", onVis);
     function frame() {
         raf = requestAnimationFrame(frame);
         if (!visible || disposed) return;
-        const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+        const raw = clock.getDelta(), dt = Math.min(raw, 0.1), t = clock.elapsedTime;
+        if (scrolled) { scrolled = false; track(); }
+        if (pendingMove) { onMove(pendingMove); pendingMove = null; }
+        // Jeśli przez 2 s średnio poniżej ~40 kl./s, obniż rozdzielczość o krok. Szybkie komputery tego nie zauważą.
+        if (warm > 0) warm -= raw;
+        else if (raw < 0.25 && dpr > 1) {
+            perfT += raw; perfN++;
+            if (perfT > 2) {
+                if (perfT / perfN > 1 / 40) { dpr = Math.max(1, dpr - 0.25); resize(); warm = 0.5; }
+                perfT = perfN = 0;
+            }
+        }
         const G = goal(), k = reduce ? 1 : 1 - Math.exp(-dt * 2.4);
         for (const p of ["x", "z", "d", "el", "az"]) cur[p] += (G[p] - cur[p]) * k;
         const az = (cur.az + mx * 7 + (reduce ? 0 : Math.sin(t * 0.13) * 2.5)) * deg, el = (cur.el - my * 5) * deg;
@@ -486,7 +525,7 @@ export async function create(canvas, dotnet, data) {
             const nv = gr.position.y + (want - gr.position.y) * (reduce ? 1 : 1 - Math.exp(-dt * 10));
             if (Math.abs(nv - gr.position.y) > 1e-4) { gr.position.y = nv; moved = true; }
         });
-        if (moved) writePins();
+        if (moved) { writePins(); renderer.shadowMap.needsUpdate = true; }
         for (let i = 0; i < NP; i++) {
             const p = pulses[i], L = lines[p.l], on = secMatch(L.sec);
             if (!reduce) p.t += dt * p.v * (on ? 1.6 : 1) / Math.max(L.len, 0.5) * 1.4;
@@ -515,9 +554,9 @@ export async function create(canvas, dotnet, data) {
         dispose() {
             disposed = true;
             cancelAnimationFrame(raf);
-            removeEventListener("scroll", track);
+            removeEventListener("scroll", onScroll);
             removeEventListener("pointermove", onPointer);
-            removeEventListener("pointermove", onMove);
+            removeEventListener("pointermove", queueMove);
             removeEventListener("click", onClick);
             removeEventListener("resize", resize);
             document.removeEventListener("visibilitychange", onVis);
