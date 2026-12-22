@@ -74,21 +74,26 @@
                     @foreach (var tool in tools.Items)
                     {
                         <article class="github-tool">
+                            @if (!string.IsNullOrEmpty(tool.Logo))
+                            {
+                                <div class="github-tool-banner" aria-hidden="true">
+                                    <i style="-webkit-mask-image: url('@tool.Logo'); mask-image: url('@tool.Logo')"></i>
+                                </div>
+                            }
                             <div class="github-tool-head">
-                                @if (!string.IsNullOrEmpty(tool.Logo))
-                                {
-                                    <span class="github-tool-logo" aria-hidden="true"><i style="-webkit-mask-image: url('@tool.Logo'); mask-image: url('@tool.Logo')"></i></span>
-                                }
                                 <h4>@tool.Name</h4>
                                 <span class="github-tool-cat">@tool.Category</span>
                             </div>
                             <p><Rich Text="@tool.Text" /></p>
-                            <ul class="chips small" aria-label="@tools.ReposLabel">
-                                @foreach (var repo in tool.Repos)
-                                {
-                                    <li>@repo</li>
-                                }
-                            </ul>
+                            <div class="github-tool-repos">
+                                <span class="github-tool-repos-label">@tools.ReposLabel</span>
+                                <ul>
+                                    @foreach (var repo in tool.Repos)
+                                    {
+                                        <li><Icon Name="github" Size="14" /> @repo</li>
+                                    }
+                                </ul>
+                            </div>
                         </article>
                     }
                 </div>

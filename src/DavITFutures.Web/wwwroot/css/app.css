@@ -1028,20 +1028,31 @@ p { margin: 0; }
 .github-tools-title { margin: 0 0 6px; font-size: 22px; }
 .github-tools-subtitle { margin: 0 0 22px; max-width: 760px; font-size: 14.5px; line-height: 1.55; color: var(--text-muted); }
 .github-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.github-tool { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.github-tool-head { display: flex; align-items: center; gap: 12px; }
-.github-tool h4 { margin: 0; font-size: 15.5px; flex: 1; }
-.github-tool-logo {
-    flex: none; width: 40px; height: 40px; border-radius: 8px;
-    background: var(--surface-2); border: 1px solid var(--border); position: relative;
+.github-tool { display: flex; flex-direction: column; padding: 0 0 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.github-tool > :not(.github-tool-banner) { margin-left: 20px; margin-right: 20px; }
+.github-tool-banner {
+    position: relative; height: 150px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(circle at 50% 50%, var(--accent-subtle), transparent 65%),
+        linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--surface-2);
 }
-.github-tool-logo i {
-    position: absolute; inset: 9px; background: var(--accent-text);
+.github-tool-banner i {
+    position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%);
+    background: var(--accent-text);
     -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
+.github-tool-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.github-tool h4 { margin: 0; font-size: 17px; }
 .github-tool-cat { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-text); white-space: nowrap; }
 .github-tool p { flex: 1; margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+.github-tool-repos { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.github-tool-repos-label { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.github-tool-repos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.github-tool-repos li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+.github-tool-repos li svg { flex: none; color: var(--accent-text); }
 
 /* CV */
 .cv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
