@@ -647,54 +647,6 @@
       "reposLabel": "Repozytoria",
       "items": [
         {
-          "name": "GitHub Actions",
-          "category": "CI/CD",
-          "text": "Build i testy przy każdym pushu, wydania na Windows, Linux i macOS, **nocne partie gry AI** (Civ), zadania cron podtrzymujące bazy i odświeżające dane.",
-          "repos": [
-            "Civ 1.5",
-            "Safety Stop",
-            "SplitFree",
-            "TradeChameleon",
-            "DavIT Futures",
-            "N-tier",
-            "PDF Invoice",
-            "Australia 1859",
-            "Fractals",
-            "ASP.NET MVC"
-          ],
-          "logo": "img/tools/actions.svg"
-        },
-        {
-          "name": "GitHub Pages",
-          "category": "Hosting",
-          "text": "Hosting statycznych stron: ta strona (**Blazor WASM**), strona Civ w **Astro**, strony aplikacji mobilnych z gałęzi gh-pages, przewodnik TradeChameleon i poprzednia strona MVC.",
-          "repos": [
-            "DavIT Futures",
-            "Civ 1.5",
-            "Safety Stop",
-            "SplitFree",
-            "TradeChameleon",
-            "ASP.NET MVC"
-          ],
-          "logo": "img/tools/pages.svg"
-        },
-        {
-          "name": "GitHub Releases",
-          "category": "Dystrybucja",
-          "text": "Gotowe paczki do pobrania: instalatory i archiwa desktopowe (.NET, C++) oraz pliki **APK** z Androida, publikowane automatycznie z workflow.",
-          "repos": [
-            "Civ 1.5",
-            "Fractals",
-            "Australia 1859",
-            "N-tier",
-            "PDF Invoice",
-            "ASP.NET MVC",
-            "Safety Stop",
-            "SplitFree"
-          ],
-          "logo": "img/tools/releases.svg"
-        },
-        {
           "name": "Expo EAS",
           "category": "Mobile",
           "text": "**EAS Build** buduje aplikacje Android/iOS w chmurze, **EAS Update** wysyła poprawki JS bez nowej wersji w sklepie. Sterowane z GitHub Actions tokenem Expo.",
@@ -780,6 +732,54 @@
             "TradeChameleon"
           ],
           "logo": "img/tools/cloudflare.svg"
+        },
+        {
+          "name": "GitHub Actions",
+          "category": "CI/CD",
+          "text": "Build i testy przy każdym pushu, wydania na Windows, Linux i macOS, **nocne partie gry AI** (Civ), zadania cron podtrzymujące bazy i odświeżające dane.",
+          "repos": [
+            "Civ 1.5",
+            "Safety Stop",
+            "SplitFree",
+            "TradeChameleon",
+            "DavIT Futures",
+            "N-tier",
+            "PDF Invoice",
+            "Australia 1859",
+            "Fractals",
+            "ASP.NET MVC"
+          ],
+          "logo": "img/tools/actions.svg"
+        },
+        {
+          "name": "GitHub Pages",
+          "category": "Hosting",
+          "text": "Hosting statycznych stron: ta strona (**Blazor WASM**), strona Civ w **Astro**, strony aplikacji mobilnych z gałęzi gh-pages, przewodnik TradeChameleon i poprzednia strona MVC.",
+          "repos": [
+            "DavIT Futures",
+            "Civ 1.5",
+            "Safety Stop",
+            "SplitFree",
+            "TradeChameleon",
+            "ASP.NET MVC"
+          ],
+          "logo": "img/tools/pages.svg"
+        },
+        {
+          "name": "GitHub Releases",
+          "category": "Dystrybucja",
+          "text": "Gotowe paczki do pobrania: instalatory i archiwa desktopowe (.NET, C++) oraz pliki **APK** z Androida, publikowane automatycznie z workflow.",
+          "repos": [
+            "Civ 1.5",
+            "Fractals",
+            "Australia 1859",
+            "N-tier",
+            "PDF Invoice",
+            "ASP.NET MVC",
+            "Safety Stop",
+            "SplitFree"
+          ],
+          "logo": "img/tools/releases.svg"
         }
       ],
       "repoIcons": {
