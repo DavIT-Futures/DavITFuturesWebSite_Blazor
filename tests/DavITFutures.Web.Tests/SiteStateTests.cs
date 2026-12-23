@@ -247,4 +247,25 @@ public class SiteStateTests
         Assert.Null(state.ErrorMessage);
         Assert.Equal(1, changedCount);
     }
+
+    [Fact]
+    public async Task SetLanguageAsync_WhenJsonPayloadIsNull_ThrowsInvalidOperationExceptionAndSetsErrorMessage()
+    {
+        using var handler = new StubHttpMessageHandler("null");
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new RecordingJsRuntime();
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => state.SetLanguageAsync("pl"));
+
+        Assert.Contains("pl", ex.Message);
+        Assert.Null(state.Content);
+        Assert.Equal("en", state.Language);
+        Assert.NotNull(state.ErrorMessage);
+        Assert.Contains("pl", state.ErrorMessage);
+        Assert.Equal(1, changedCount);
+        Assert.Null(js.LastIdentifier);
+    }
 }
