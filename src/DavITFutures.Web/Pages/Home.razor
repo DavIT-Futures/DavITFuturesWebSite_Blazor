@@ -212,6 +212,10 @@
                 @C.Contact.Company.Name<br />
                 @string.Join(", ", C.Contact.Company.Address)<br />
                 NIP @C.Contact.Company.Nip · REGON @C.Contact.Company.Regon
+                @if (!string.IsNullOrEmpty(C.Contact.Company.VatEu))
+                {
+                    <br />@($"{C.Contact.Company.VatEuLabel ?? "VAT-UE"} {C.Contact.Company.VatEu}")
+                }
             </p>
         </BoardSheet>
     </section>

@@ -854,6 +854,8 @@
         "53-629 Wrocław, Poland"
       ],
       "nip": "6932087505",
+      "vatEu": "PL6932087505",
+      "vatEuLabel": "EU VAT ID",
       "regon": "021923547"
     },
     "emailSubject": "Project enquiry – DavIT Futures"

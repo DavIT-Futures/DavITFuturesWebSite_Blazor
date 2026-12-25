@@ -50,6 +50,10 @@
                 </p>
                 <p class="muted">
                     NIP: @Content.Contact.Company.Nip<br />
+                    @if (!string.IsNullOrEmpty(Content.Contact.Company.VatEu))
+                    {
+                        @($"{Content.Contact.Company.VatEuLabel ?? "VAT-UE"}: {Content.Contact.Company.VatEu}")<br />
+                    }
                     REGON: @Content.Contact.Company.Regon
                 </p>
             </div>

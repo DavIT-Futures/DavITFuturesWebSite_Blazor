@@ -209,6 +209,6 @@ public record ContactSection(string Title, string Subtitle, string Email, string
 }
 
 public record CompanyDetails(string Heading, string Name, string Owner, IReadOnlyList<string> Address,
-    string Nip, string Regon);
+    string Nip, string Regon, string? VatEu = null, string? VatEuLabel = null);
 
 public record Footer(string Rights, string BuiltWith);
