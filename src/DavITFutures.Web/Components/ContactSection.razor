@@ -48,13 +48,17 @@
                         <a href="@Content.Contact.PhoneHref">tel. @Content.Contact.Phone</a><br />
                     }
                 </p>
-                <p class="muted">
-                    NIP: @Content.Contact.Company.Nip<br />
+                <p class="muted company-ids">
+                    <strong>NIP:</strong> @Content.Contact.Company.Nip<br />
                     @if (!string.IsNullOrEmpty(Content.Contact.Company.VatEu))
                     {
-                        @($"{Content.Contact.Company.VatEuLabel ?? "VAT-UE"}: {Content.Contact.Company.VatEu}")<br />
+                        <strong>@(Content.Contact.Company.VatEuLabel ?? "VAT-UE"):</strong> @Content.Contact.Company.VatEu<br />
                     }
-                    REGON: @Content.Contact.Company.Regon
+                    <strong>REGON:</strong> @Content.Contact.Company.Regon
+                    @if (!string.IsNullOrEmpty(Content.Contact.Company.Duns))
+                    {
+                        <br /><strong><RegLabel Text="@(Content.Contact.Company.DunsLabel ?? "D-U-N-S®")" />:</strong> @Content.Contact.Company.Duns
+                    }
                 </p>
             </div>
         </div>

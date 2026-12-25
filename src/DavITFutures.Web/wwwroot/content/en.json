@@ -856,7 +856,9 @@
       "nip": "6932087505",
       "vatEu": "PL6932087505",
       "vatEuLabel": "VAT EU",
-      "regon": "021923547"
+      "regon": "021923547",
+      "duns": "436433458",
+      "dunsLabel": "D-U-N-S® Number"
     },
     "emailSubject": "Project enquiry – DavIT Futures"
   },

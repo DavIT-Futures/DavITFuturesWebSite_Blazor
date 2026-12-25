@@ -216,6 +216,10 @@
                 {
                     <br />@($"{C.Contact.Company.VatEuLabel ?? "VAT-UE"} {C.Contact.Company.VatEu}")
                 }
+                @if (!string.IsNullOrEmpty(C.Contact.Company.Duns))
+                {
+                    <br /><RegLabel Text="@(C.Contact.Company.DunsLabel ?? "D-U-N-S®")" /> @C.Contact.Company.Duns
+                }
             </p>
         </BoardSheet>
     </section>

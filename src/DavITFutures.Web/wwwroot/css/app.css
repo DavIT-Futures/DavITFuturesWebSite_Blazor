@@ -1074,6 +1074,8 @@ p { margin: 0; }
 .contact-item small { display: block; font-weight: 500; font-family: var(--font-mono); color: var(--text-muted); font-size: 11.5px; }
 .company h3 { margin-top: 0; }
 .company p + p { margin-top: 12px; }
+.company-ids strong { color: var(--text); font-weight: 600; }
+.company-ids sup, .sheet-company sup { font-size: .65em; line-height: 0; }
 
 /* Stopka */
 .site-footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13.5px; }

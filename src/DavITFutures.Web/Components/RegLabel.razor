@@ -1,0 +1,16 @@
+@* Renders a label with the ® mark as superscript, e.g. "Numer D-U-N-S®". *@
+@{
+    var parts = (Text ?? "").Split('®');
+    for (var i = 0; i < parts.Length; i++)
+    {
+        @parts[i]
+        if (i < parts.Length - 1)
+        {
+            <sup>®</sup>
+        }
+    }
+}
+
+@code {
+    [Parameter] public string? Text { get; set; }
+}
