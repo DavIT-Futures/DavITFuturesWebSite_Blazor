@@ -12,6 +12,13 @@
                     <span class="card-icon"><Icon Name="mail" /></span>
                     <span><small>E-mail</small>@Content!.Contact.Email</span>
                 </a>
+                @if (!string.IsNullOrEmpty(Content.Contact.Phone))
+                {
+                    <a class="contact-item" href="@Content.Contact.PhoneHref">
+                        <span class="card-icon"><Icon Name="phone" /></span>
+                        <span><small>@(Content.Contact.PhoneLabel ?? "Tel.")</small>@Content.Contact.Phone</span>
+                    </a>
+                }
                 @if (!string.IsNullOrEmpty(Content.Contact.LinkedIn))
                 {
                     <a class="contact-item" href="@Content.Contact.LinkedIn" target="_blank" rel="noopener">
@@ -36,6 +43,10 @@
                     @foreach (var line in Content.Contact.Company.Address)
                     {
                         @line<br />
+                    }
+                    @if (!string.IsNullOrEmpty(Content.Contact.Phone))
+                    {
+                        <a href="@Content.Contact.PhoneHref">tel. @Content.Contact.Phone</a><br />
                     }
                 </p>
                 <p class="muted">

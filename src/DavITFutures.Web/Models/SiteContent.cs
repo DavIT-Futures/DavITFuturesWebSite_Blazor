@@ -201,7 +201,12 @@ public record CvVersion(string Title, string Text, string Pages, string Url, str
     string? PdfLabel = null);
 
 public record ContactSection(string Title, string Subtitle, string Email, string LinkedIn,
-    string GitHub, CompanyDetails Company, string? EmailSubject = null);
+    string GitHub, CompanyDetails Company, string? EmailSubject = null, string? Phone = null,
+    string? PhoneLabel = null)
+{
+    /// <summary>Phone number as a <c>tel:</c> link (digits and leading plus only).</summary>
+    public string PhoneHref => "tel:" + new string((Phone ?? "").Where(ch => char.IsDigit(ch) || ch == '+').ToArray());
+}
 
 public record CompanyDetails(string Heading, string Name, string Owner, IReadOnlyList<string> Address,
     string Nip, string Regon);

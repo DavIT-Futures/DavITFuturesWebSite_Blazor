@@ -3,6 +3,13 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <span>© @DateTime.Now.Year @Content!.Contact.Company.Name · @Content.Contact.Company.Owner. @Content.Footer.Rights</span>
+        <span class="muted">
+            @string.Join(", ", Content.Contact.Company.Address)
+            @if (!string.IsNullOrEmpty(Content.Contact.Phone))
+            {
+                <text> · </text><a href="@Content.Contact.PhoneHref">@Content.Contact.Phone</a>
+            }
+        </span>
         <span class="muted">@Content.Footer.BuiltWith</span>
     </div>
 </footer>

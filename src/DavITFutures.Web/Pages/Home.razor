@@ -198,6 +198,10 @@
             <p><Rich Text="@C.Contact.Subtitle" /></p>
             <div class="io">
                 <div><span class="io-r">J9</span><a href="@MailTo">@C.Contact.Email</a></div>
+                @if (!string.IsNullOrEmpty(C.Contact.Phone))
+                {
+                    <div><span class="io-r">J9A</span><a href="@C.Contact.PhoneHref">@C.Contact.Phone</a></div>
+                }
                 <div><span class="io-r">J10</span><a href="@C.Contact.LinkedIn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
                 @if (!string.IsNullOrEmpty(C.Contact.GitHub))
                 {

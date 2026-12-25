@@ -841,6 +841,8 @@
     "title": "Contact",
     "subtitle": "Send a few lines about your project. I reply within one business day.",
     "email": "davit.futures@gmail.com",
+    "phone": "+48 780 255 435",
+    "phoneLabel": "Phone",
     "linkedIn": "https://www.linkedin.com/in/dawid-domagala-futures/",
     "gitHub": "https://github.com/DavIT-Futures",
     "company": {
@@ -848,7 +850,8 @@
       "name": "DavIT Futures",
       "owner": "Dawid Domagała",
       "address": [
-        "Wrocław, Poland"
+        "ul. Ścinawska 30/8",
+        "53-629 Wrocław, Poland"
       ],
       "nip": "6932087505",
       "regon": "021923547"
