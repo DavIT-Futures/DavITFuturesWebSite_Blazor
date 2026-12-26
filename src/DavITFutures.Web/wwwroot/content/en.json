@@ -540,14 +540,14 @@
           "Retro Gaming",
           "Browser"
         ],
-        "description": "Six retro games in one app: **tic-tac-toe** and **gomoku** against the computer on four levels, **Snake**, **Mole** in randomly generated tunnels, falling **Blocks** and the **Skid** car race on ten tracks. **Amiga 1200** style graphics, written in **TypeScript** and **Phaser**, runs in the browser and on **Android** (Capacitor), and the app downloads new game versions by itself, with no APK reinstall.",
+        "description": "Six retro games in one app: **tic-tac-toe** and **gomoku** against the computer on four levels, **Snake**, **Mole** in randomly generated tunnels, falling **Blocks** and the **Skid** car race on twelve tracks. **Amiga 1200** style graphics, written in **TypeScript** and **Phaser**, runs in the browser and on **Android** (Capacitor), and the app downloads new game versions by itself, with no APK reinstall.",
         "badge": "Retro games / Android & browser",
         "language": "TypeScript",
         "url": "https://github.com/DavIT-Futures/RetroMultiGames",
         "images": [
-          "img/games/rmg/ekran-tytulowy.webp",
+          "img/games/rmg/tytulowy-plakaty.webp",
           "img/games/rmg/kret.webp",
-          "img/games/rmg/poslizg.webp",
+          "img/games/rmg/poslizg-trasy.webp",
           "img/games/rmg/klocki.webp"
         ]
       },
@@ -1047,9 +1047,9 @@
       ],
       "screenshots": [
         {
-          "image": "img/games/rmg/ekran-tytulowy.webp",
+          "image": "img/games/rmg/tytulowy-plakaty.webp",
           "title": "Title screen",
-          "caption": "Pick one of six games, with a joystick in sunglasses that tilts as you move your finger."
+          "caption": "Scrollable game posters: swipe to the next game and tap Play."
         },
         {
           "image": "img/games/rmg/kolko-i-krzyzyk.webp",
@@ -1077,9 +1077,9 @@
           "caption": "Stack falling blocks into full rows. The game speeds up every ten rows."
         },
         {
-          "image": "img/games/rmg/poslizg.webp",
+          "image": "img/games/rmg/poslizg-trasy.webp",
           "title": "Skid",
-          "caption": "Race small cars against three rivals on ten tracks, from a meadow to the Moon."
+          "caption": "Race small cars against three rivals on twelve tracks, with ramps, jumps and pushing rivals off the road, from asphalt to ice and moon dust."
         }
       ]
     },

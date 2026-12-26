@@ -540,14 +540,14 @@
           "Retro Gaming",
           "PWA / przeglądarka"
         ],
-        "description": "Sześć gier retro w jednej aplikacji: **kółko i krzyżyk** i **gomoku** z komputerem na czterech poziomach, **Snake**, **Kret** w losowanych tunelach, **Klocki** i wyścigi **Poślizg** na dziesięciu trasach. Grafika w stylu **Amigi 1200**, napisane w **TypeScript** i **Phaser**, działa w przeglądarce i na **Androidzie** (Capacitor), a nowe wersje gier aplikacja pobiera sama, bez instalowania APK.",
+        "description": "Sześć gier retro w jednej aplikacji: **kółko i krzyżyk** i **gomoku** z komputerem na czterech poziomach, **Snake**, **Kret** w losowanych tunelach, **Klocki** i wyścigi **Poślizg** na dwunastu trasach. Grafika w stylu **Amigi 1200**, napisane w **TypeScript** i **Phaser**, działa w przeglądarce i na **Androidzie** (Capacitor), a nowe wersje gier aplikacja pobiera sama, bez instalowania APK.",
         "badge": "Gry retro / Android i przeglądarka",
         "language": "TypeScript",
         "url": "https://github.com/DavIT-Futures/RetroMultiGames",
         "images": [
-          "img/games/rmg/ekran-tytulowy.webp",
+          "img/games/rmg/tytulowy-plakaty.webp",
           "img/games/rmg/kret.webp",
-          "img/games/rmg/poslizg.webp",
+          "img/games/rmg/poslizg-trasy.webp",
           "img/games/rmg/klocki.webp"
         ]
       },
@@ -1047,9 +1047,9 @@
       ],
       "screenshots": [
         {
-          "image": "img/games/rmg/ekran-tytulowy.webp",
+          "image": "img/games/rmg/tytulowy-plakaty.webp",
           "title": "Ekran tytułowy",
-          "caption": "Wybór sześciu gier i joystick w okularach, który przechyla się za palcem."
+          "caption": "Przewijane plakaty gier: przesuwasz palcem do następnej gry i wybierasz „Graj”."
         },
         {
           "image": "img/games/rmg/kolko-i-krzyzyk.webp",
@@ -1077,9 +1077,9 @@
           "caption": "Spadające klocki układane w pełne rzędy. Co dziesięć rzędów gra przyspiesza."
         },
         {
-          "image": "img/games/rmg/poslizg.webp",
+          "image": "img/games/rmg/poslizg-trasy.webp",
           "title": "Poślizg",
-          "caption": "Wyścigi małych samochodzików z trzema rywalami na dziesięciu trasach, od łąki po Księżyc."
+          "caption": "Wyścigi małych samochodzików z trzema rywalami na dwunastu trasach, z rampami, skokami i spychaniem rywali, od asfaltu po lód i księżycowy pył."
         }
       ]
     },
