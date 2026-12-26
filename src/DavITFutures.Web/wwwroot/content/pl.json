@@ -530,6 +530,23 @@
         "image": "img/github/splitfree.jpg"
       },
       {
+        "name": "Retro Multi Games",
+        "tags": [
+          "TypeScript",
+          "Phaser 4",
+          "Vite",
+          "Capacitor",
+          "Android",
+          "Retro Gaming",
+          "PWA / przeglądarka"
+        ],
+        "description": "Sześć gier retro w jednej aplikacji: **kółko i krzyżyk** i **gomoku** z komputerem na czterech poziomach, **Snake**, **Kret** w losowanych tunelach, **Klocki** i wyścigi **Poślizg** na dziesięciu trasach. Grafika w stylu **Amigi 1200**, napisane w **TypeScript** i **Phaser**, działa w przeglądarce i na **Androidzie** (Capacitor), a nowe wersje gier aplikacja pobiera sama, bez instalowania APK.",
+        "badge": "Gry retro / Android i przeglądarka",
+        "language": "TypeScript",
+        "url": "https://github.com/DavIT-Futures/RetroMultiGames",
+        "image": "img/github/retromultigames.jpg"
+      },
+      {
         "name": "TradeChameleon: platforma tradingowa white-label",
         "tags": [
           "Java 25",
@@ -747,21 +764,23 @@
             "PDF Invoice",
             "Australia 1859",
             "Fractals",
-            "ASP.NET MVC"
+            "ASP.NET MVC",
+            "Retro Multi Games"
           ],
           "logo": "img/tools/actions.svg"
         },
         {
           "name": "GitHub Pages",
           "category": "Hosting",
-          "text": "Hosting statycznych stron: ta strona (**Blazor WASM**), strona Civ w **Astro**, strony aplikacji mobilnych z gałęzi gh-pages, przewodnik TradeChameleon i poprzednia strona MVC.",
+          "text": "Hosting statycznych stron: ta strona (**Blazor WASM**), strona Civ w **Astro**, strony aplikacji mobilnych z gałęzi gh-pages, przewodnik TradeChameleon, strona i wersja przeglądarkowa Retro Multi Games oraz poprzednia strona MVC.",
           "repos": [
             "DavIT Futures",
             "Civ 1.5",
             "Safety Stop",
             "SplitFree",
             "TradeChameleon",
-            "ASP.NET MVC"
+            "ASP.NET MVC",
+            "Retro Multi Games"
           ],
           "logo": "img/tools/pages.svg"
         },
@@ -777,7 +796,8 @@
             "PDF Invoice",
             "ASP.NET MVC",
             "Safety Stop",
-            "SplitFree"
+            "SplitFree",
+            "Retro Multi Games"
           ],
           "logo": "img/tools/releases.svg"
         }
@@ -793,7 +813,8 @@
         "Australia 1859": "img/github/australia.jpg",
         "Fractals": "img/github/fractals.jpg",
         "ASP.NET MVC": "img/github/mvc.svg",
-        "Strona z wakacji (prywatna)": "img/apps/private.svg"
+        "Strona z wakacji (prywatna)": "img/apps/private.svg",
+        "Retro Multi Games": "img/apps/retromultigames.png"
       }
     }
   },
