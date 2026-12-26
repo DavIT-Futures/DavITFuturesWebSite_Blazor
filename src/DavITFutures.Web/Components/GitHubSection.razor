@@ -27,10 +27,17 @@
 
                     @if (!string.IsNullOrEmpty(repo.Image))
                     {
-                        <a class="github-thumb" href="@repo.Url" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                            <img src="@repo.Image" alt="" loading="lazy" width="640" height="360" />
-                        </a>
+                        var image = repo.Image;
+                        <button type="button" class="github-thumb media-preview-wrap" @onclick="() => OpenLightbox(image)"
+                                title="@(Site.Language == "pl" ? "Kliknij, aby powiększyć" : "Click to enlarge")">
+                            <img src="@repo.Image" alt="@repo.Name" loading="lazy" width="640" height="360" />
+                            <span class="zoom-badge"><Icon Name="zoom" Size="14" /></span>
+                        </button>
                     }
+
+                    <a class="project-link github-repo-link" href="@repo.Url" target="_blank" rel="noopener">
+                        <Icon Name="github" Size="16" /> @Content.GitHub.ViewRepoLabel
+                    </a>
 
                     <h3>
                         <a href="@repo.Url" target="_blank" rel="noopener" class="github-title-link">
@@ -46,12 +53,6 @@
                             <li>@tag</li>
                         }
                     </ul>
-
-                    <div class="github-card-footer">
-                        <a class="project-link" href="@repo.Url" target="_blank" rel="noopener">
-                            <Icon Name="github" Size="16" /> @Content.GitHub.ViewRepoLabel
-                        </a>
-                    </div>
                 </article>
             }
         </div>
@@ -112,6 +113,26 @@
     </div>
 </section>
 
+<ImageLightbox IsOpen="_lightboxOpen"
+               Images="_lightboxItems"
+               CurrentIndex="_lightboxIndex"
+               OnClose="() => _lightboxOpen = false"
+               OnIndexChanged="i => _lightboxIndex = i" />
+
 @code {
     [Parameter] public bool ShowHeading { get; set; } = true;
+
+    private bool _lightboxOpen;
+    private int _lightboxIndex;
+    private List<LightboxItem> _lightboxItems = new();
+
+    private void OpenLightbox(string imageUrl)
+    {
+        _lightboxItems = Content!.GitHub.Items
+            .Where(r => !string.IsNullOrEmpty(r.Image))
+            .Select(r => new LightboxItem(r.Image!, r.Name))
+            .ToList();
+        _lightboxIndex = Math.Max(0, _lightboxItems.FindIndex(x => x.Url == imageUrl));
+        _lightboxOpen = true;
+    }
 }
