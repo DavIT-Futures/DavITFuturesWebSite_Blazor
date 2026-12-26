@@ -544,7 +544,12 @@
         "badge": "Retro games / Android & browser",
         "language": "TypeScript",
         "url": "https://github.com/DavIT-Futures/RetroMultiGames",
-        "image": "img/github/retromultigames.jpg"
+        "images": [
+          "img/games/rmg/ekran-tytulowy.webp",
+          "img/games/rmg/kret.webp",
+          "img/games/rmg/poslizg.webp",
+          "img/games/rmg/klocki.webp"
+        ]
       },
       {
         "name": "TradeChameleon: white-label trading platform",

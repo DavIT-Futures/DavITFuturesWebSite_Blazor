@@ -108,7 +108,8 @@ public record GitHubRepo(
     IReadOnlyList<string> Tags,
     string? Language = null,
     string? Badge = null,
-    string? Image = null);
+    string? Image = null,
+    IReadOnlyList<string>? Images = null);
 
 // Sekcja dedykowana: Games Remastering / Retro Games Remaster
 public record GamesRemasterSection(

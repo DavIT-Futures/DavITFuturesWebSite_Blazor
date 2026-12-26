@@ -25,7 +25,20 @@
                         }
                     </div>
 
-                    @if (!string.IsNullOrEmpty(repo.Image))
+                    @if (repo.Images is { Count: > 0 } shots)
+                    {
+                        <div class="github-shots" style="--shots: @shots.Count">
+                            @foreach (var shot in shots)
+                            {
+                                var img = shot;
+                                <button type="button" class="github-shot media-preview-wrap" @onclick="() => OpenLightbox(img)"
+                                        title="@(Site.Language == "pl" ? "Kliknij, aby powiększyć" : "Click to enlarge")">
+                                    <img src="@shot" alt="@repo.Name" loading="lazy" />
+                                </button>
+                            }
+                        </div>
+                    }
+                    else if (!string.IsNullOrEmpty(repo.Image))
                     {
                         var image = repo.Image;
                         <button type="button" class="github-thumb media-preview-wrap" @onclick="() => OpenLightbox(image)"
@@ -129,8 +142,8 @@
     private void OpenLightbox(string imageUrl)
     {
         _lightboxItems = Content!.GitHub.Items
-            .Where(r => !string.IsNullOrEmpty(r.Image))
-            .Select(r => new LightboxItem(r.Image!, r.Name))
+            .SelectMany(r => (r.Images is { Count: > 0 } ? r.Images : string.IsNullOrEmpty(r.Image) ? Array.Empty<string>() : new[] { r.Image })
+                .Select(i => new LightboxItem(i, r.Name)))
             .ToList();
         _lightboxIndex = Math.Max(0, _lightboxItems.FindIndex(x => x.Url == imageUrl));
         _lightboxOpen = true;

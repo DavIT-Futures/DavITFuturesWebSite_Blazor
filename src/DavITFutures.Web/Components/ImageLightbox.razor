@@ -1,46 +1,62 @@
 @inject IJSRuntime JS
+@inject SiteState Site
 @implements IAsyncDisposable
 
 @if (IsOpen && Images is not null && Images.Count > 0)
 {
     var safeIndex = Math.Clamp(CurrentIndex, 0, Images.Count - 1);
     var item = Images[safeIndex];
+    var pl = Site.Language == "pl";
 
-    <div class="lightbox-overlay" @onclick="HandleBackdropClick" @onkeydown="HandleKeyDown" tabindex="0" role="dialog" aria-modal="true" aria-label="Galeria zrzutów ekranu">
-        <div class="lightbox-dialog" @onclick:stopPropagation="true">
-            <!-- Header bar -->
+    <div class="lightbox-overlay" @onclick="HandleBackdropClick" @onkeydown="HandleKeyDown" tabindex="0" role="dialog" aria-modal="true" aria-label="@(pl ? "Powiększony zrzut ekranu" : "Enlarged screenshot")">
+        <div class="lightbox-dialog" @onclick:stopPropagation="true"
+             @ontouchstart="OnTouchStart" @ontouchend="OnTouchEnd">
             <div class="lightbox-header">
                 <div class="lightbox-info">
-                    <span class="lightbox-counter">@(safeIndex + 1) / @Images.Count</span>
+                    @if (Images.Count > 1)
+                    {
+                        <span class="lightbox-counter">@(safeIndex + 1) / @Images.Count</span>
+                    }
                     <h3 class="lightbox-title">@item.Title</h3>
                 </div>
-                <button type="button" class="lightbox-close" @onclick="Close" aria-label="Zamknij (Esc)" title="Zamknij (Esc)">
-                    <Icon Name="close" Size="22" />
-                </button>
+                <div class="lightbox-tools">
+                    @if (!string.IsNullOrEmpty(item.Caption))
+                    {
+                        <button type="button" class="lightbox-info-btn @(_showCaption ? "active" : "")" @onclick="() => _showCaption = !_showCaption"
+                                aria-pressed="@(_showCaption ? "true" : "false")" title="@(pl ? "Pokaż lub schowaj opis" : "Show or hide the description")">
+                            @(pl ? "Opis" : "Info")
+                        </button>
+                    }
+                    <button type="button" class="lightbox-close" @onclick="Close" aria-label="@(pl ? "Zamknij (Esc)" : "Close (Esc)")" title="@(pl ? "Zamknij (Esc)" : "Close (Esc)")">
+                        <Icon Name="close" Size="22" />
+                    </button>
+                </div>
             </div>
 
-            <!-- Main view with navigation arrows -->
             <div class="lightbox-main">
-                <button type="button" class="lightbox-arrow prev" @onclick="Prev" aria-label="Poprzedni obrazek (Strzałka w lewo)" title="Poprzedni (←)">
-                    <Icon Name="chevron-left" Size="32" />
-                </button>
+                @if (Images.Count > 1)
+                {
+                    <button type="button" class="lightbox-arrow prev" @onclick="Prev" aria-label="@(pl ? "Poprzedni" : "Previous")" title="@(pl ? "Poprzedni (←)" : "Previous (←)")">
+                        <Icon Name="chevron-left" Size="28" />
+                    </button>
+                }
 
                 <div class="lightbox-image-stage">
                     <img src="@item.Url" alt="@item.Title" class="lightbox-image" />
-                    @if (!string.IsNullOrEmpty(item.Caption))
+                    @if (_showCaption && !string.IsNullOrEmpty(item.Caption))
                     {
-                        <p class="lightbox-caption">
-                            <Icon Name="spark" Size="14" /> @item.Caption
-                        </p>
+                        <p class="lightbox-caption">@item.Caption</p>
                     }
                 </div>
 
-                <button type="button" class="lightbox-arrow next" @onclick="Next" aria-label="Następny obrazek (Strzałka w prawo)" title="Następny (→)">
-                    <Icon Name="chevron-right" Size="32" />
-                </button>
+                @if (Images.Count > 1)
+                {
+                    <button type="button" class="lightbox-arrow next" @onclick="Next" aria-label="@(pl ? "Następny" : "Next")" title="@(pl ? "Następny (→)" : "Next (→)")">
+                        <Icon Name="chevron-right" Size="28" />
+                    </button>
+                }
             </div>
 
-            <!-- Thumbnail strip -->
             @if (Images.Count > 1)
             {
                 <div class="lightbox-thumbs-bar">
@@ -48,11 +64,11 @@
                     {
                         var idx = i;
                         var thumb = Images[idx];
-                        <button type="button" 
-                                class="lightbox-thumb @(idx == safeIndex ? "active" : "")" 
+                        <button type="button"
+                                class="lightbox-thumb @(idx == safeIndex ? "active" : "")"
                                 @onclick="() => SelectIndex(idx)"
                                 title="@thumb.Title">
-                            <img src="@thumb.Url" alt="@thumb.Title" />
+                            <img src="@thumb.Url" alt="@thumb.Title" loading="lazy" />
                         </button>
                     }
                 </div>
@@ -67,6 +83,26 @@
     [Parameter] public int CurrentIndex { get; set; } = 0;
     [Parameter] public EventCallback OnClose { get; set; }
     [Parameter] public EventCallback<int> OnIndexChanged { get; set; }
+
+    private bool _showCaption;
+    private double _touchX, _touchY;
+
+    private void OnTouchStart(TouchEventArgs e)
+    {
+        if (e.Touches.Length == 0) return;
+        _touchX = e.Touches[0].ClientX;
+        _touchY = e.Touches[0].ClientY;
+    }
+
+    // Przesunięcie palcem w lewo lub w prawo przechodzi do następnego lub poprzedniego zrzutu.
+    private async Task OnTouchEnd(TouchEventArgs e)
+    {
+        if (e.ChangedTouches.Length == 0) return;
+        var dx = e.ChangedTouches[0].ClientX - _touchX;
+        var dy = e.ChangedTouches[0].ClientY - _touchY;
+        if (Math.Abs(dx) < 50 || Math.Abs(dx) < Math.Abs(dy) * 1.5) return;
+        if (dx < 0) await Next(); else await Prev();
+    }
 
     private DotNetObjectReference<ImageLightbox>? _dotNetRef;
     private IJSObjectReference? _jsHandler;

@@ -393,3 +393,34 @@ body { background-image: url("../img/pcb-traces-dark.svg"); background-size: 960
 .rmg-screen-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rmg-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .rmg-screen-card:hover { transform: none; } }
+
+/* ===== Powiększenie zrzutu: cały ekran, opis schowany pod przyciskiem ===== */
+.lightbox-overlay { padding: 0; background: rgba(4, 6, 12, 0.97); }
+.lightbox-dialog { max-width: none; width: 100vw; height: 100vh; height: 100dvh; max-height: none; padding: 10px 12px; box-sizing: border-box; }
+.lightbox-header { margin-bottom: 8px; padding: 6px 8px 6px 12px; flex-shrink: 0; }
+.lightbox-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lightbox-info-btn { height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.08); color: #f1f5f9; font: 500 13px/1 var(--font-mono); cursor: pointer; }
+.lightbox-info-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lightbox-main { position: relative; flex: 1; min-height: 0; gap: 0; }
+.lightbox-image-stage { position: relative; width: 100%; height: 100%; max-height: none; }
+.lightbox-image { max-width: 100%; max-height: 100%; border-radius: 2px; }
+.lightbox-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; }
+.lightbox-arrow:hover { transform: translateY(-50%) scale(1.08); }
+.lightbox-arrow.prev { left: 4px; }
+.lightbox-arrow.next { right: 4px; }
+.lightbox-caption { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(820px, calc(100% - 24px)); box-sizing: border-box; margin: 0; padding: 10px 14px; display: block; text-align: left; font-size: 14px; background: rgba(10, 14, 24, 0.9); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 2px; }
+.lightbox-thumbs-bar { margin-top: 8px; flex-shrink: 0; padding: 6px; }
+@media (max-width: 768px) {
+    .lightbox-dialog { padding: 0; }
+    .lightbox-header { position: absolute; top: 0; left: 0; right: 0; z-index: 3; margin: 0; border-radius: 0; border-width: 0 0 1px; background: rgba(4, 6, 12, 0.72); }
+    .lightbox-title { font-size: 13.5px; }
+    .lightbox-image { max-height: 100vh; max-height: 100dvh; border: 0; box-shadow: none; }
+    .lightbox-thumbs-bar { display: none; }
+    .lightbox-arrow { width: 38px; height: 38px; opacity: 0.8; }
+    .lightbox-image { max-height: 100%; }
+}
+
+/* Karta GitHub z kilkoma pionowymi zrzutami z telefonu */
+.github-shots { display: grid; grid-template-columns: repeat(var(--shots, 4), 1fr); gap: 6px; margin: -2px 0 10px; }
+.github-shot { display: block; width: 100%; padding: 0; font: inherit; aspect-ratio: 1 / 2; border: 1px solid var(--border); background: var(--bg); }
+.github-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
