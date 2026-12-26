@@ -1020,6 +1020,64 @@
       "infoCardBadge": "ALife Simulation",
       "infoCardDescription": "Comprehensive Artificial Life (ALife) ecosystem simulator modeling the historic 1859 Australian rabbit crisis. Vegetation, herbivores, and predators interact in an emergent trophic closed loop on a procedural island. Re-engineered from 2005 Borland C++ to modern C++20 and ultra-lightweight Raylib 5.5 graphics."
     },
+    "retroMultiGames": {
+      "title": "Retro Multi Games",
+      "badge": "TypeScript & Phaser / Android & browser",
+      "description": "A few simple retro games in one app, with Amiga 1200 style graphics. Play in the browser or on Android, and the app downloads new game versions by itself. More games are added one by one.",
+      "url": "https://github.com/DavIT-Futures/RetroMultiGames",
+      "urlLabel": "View code on GitHub",
+      "playUrl": "https://rmg.davit.com.pl/graj/",
+      "playLabel": "Play in the browser",
+      "apkUrl": "https://github.com/DavIT-Futures/RetroMultiGames/releases/latest/download/RetroMultiGames.apk",
+      "apkLabel": "Download for Android",
+      "websiteUrl": "https://rmg.davit.com.pl/",
+      "websiteLabel": "Project website",
+      "tags": [
+        "TypeScript",
+        "Phaser 4",
+        "Vite",
+        "Capacitor",
+        "Android 8+",
+        "Amiga 1200 style graphics"
+      ],
+      "screenshots": [
+        {
+          "image": "img/games/rmg/ekran-tytulowy.webp",
+          "title": "Title screen",
+          "caption": "Pick one of six games, with a joystick in sunglasses that tilts as you move your finger."
+        },
+        {
+          "image": "img/games/rmg/kolko-i-krzyzyk.webp",
+          "title": "Tic-tac-toe",
+          "caption": "Play the computer on four levels. The master never loses, so a draw is already a win."
+        },
+        {
+          "image": "img/games/rmg/snake.webp",
+          "title": "Snake",
+          "caption": "The classic snake, steered by swiping. Every apple makes it longer and faster."
+        },
+        {
+          "image": "img/games/rmg/kret.webp",
+          "title": "Mole",
+          "caption": "Escape three weasels in randomly generated tunnels. An onion scares them off and a mound blocks their way."
+        },
+        {
+          "image": "img/games/rmg/gomoku.webp",
+          "title": "Gomoku",
+          "caption": "Five in a row on a 13 by 13 board. Hold your finger to aim and release to place a mark."
+        },
+        {
+          "image": "img/games/rmg/klocki.webp",
+          "title": "Blocks",
+          "caption": "Stack falling blocks into full rows. The game speeds up every ten rows."
+        },
+        {
+          "image": "img/games/rmg/poslizg.webp",
+          "title": "Skid",
+          "caption": "Race small cars against three rivals on ten tracks, from a meadow to the Moon."
+        }
+      ]
+    },
     "dlc": {
       "badge": "FAN-MADE DLC",
       "title": "Fan-Made DLC: Two New Civilizations – Poland & Japan",

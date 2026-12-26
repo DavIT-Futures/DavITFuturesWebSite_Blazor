@@ -120,7 +120,24 @@ public record GamesRemasterSection(
     string WhatsNewSubtitle,
     IReadOnlyList<GameFeatureItem> Features,
     OtherGameDetails? Australia1859 = null,
-    CivDlcDetails? Dlc = null);
+    CivDlcDetails? Dlc = null,
+    RetroGamesDetails? RetroMultiGames = null);
+
+// Retro Multi Games: zbiór gier na Androida i do przeglądarki, z pionowymi zrzutami ekranów.
+public record RetroGamesDetails(
+    string Title,
+    string Badge,
+    string Description,
+    string Url,
+    string UrlLabel,
+    string PlayUrl,
+    string PlayLabel,
+    string ApkUrl,
+    string ApkLabel,
+    string WebsiteUrl,
+    string WebsiteLabel,
+    IReadOnlyList<string> Tags,
+    IReadOnlyList<GameScreenshotItem> Screenshots);
 
 public record CivDlcDetails(
     string Badge,

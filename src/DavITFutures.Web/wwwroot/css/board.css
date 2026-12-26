@@ -383,3 +383,13 @@ body { background-image: url("../img/pcb-traces-dark.svg"); background-size: 960
 :root:not([data-theme="light"]) .australia-thumb-img { opacity: 0.78; transition: opacity 0.25s ease, transform 0.3s ease; }
 :root:not([data-theme="light"]) .australia-screen-card:hover .australia-thumb-img,
 :root:not([data-theme="light"]) .australia-screen-card:focus-within .australia-thumb-img { opacity: 1; }
+
+/* Retro Multi Games: pionowe zrzuty z telefonu */
+.rmg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rmg-screens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 24px; }
+.rmg-screen-card { margin: 0; display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
+.rmg-screen-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.rmg-screen-card .media-preview-wrap { aspect-ratio: 1 / 2; }
+.rmg-screen-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rmg-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .rmg-screen-card:hover { transform: none; } }

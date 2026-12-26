@@ -318,6 +318,66 @@
         </section>
     }
 
+    <!-- Retro Multi Games: gry na Androida i do przeglądarki -->
+    @if (g.RetroMultiGames is not null)
+    {
+        var rmg = g.RetroMultiGames;
+        <section class="section" id="retro-multi-games">
+            <div class="container">
+                <div class="other-remaster-card">
+                    <div class="other-remaster-header">
+                        <div>
+                            <span class="other-badge">@rmg.Badge</span>
+                            <h3 class="other-title">@rmg.Title</h3>
+                        </div>
+                        <div class="rmg-actions">
+                            <a class="btn btn-primary" href="@rmg.PlayUrl" target="_blank" rel="noopener">
+                                <Icon Name="gamepad" Size="16" /> @rmg.PlayLabel
+                            </a>
+                            <a class="btn btn-ghost" href="@rmg.ApkUrl" rel="noopener">
+                                <Icon Name="download" Size="16" /> @rmg.ApkLabel
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="other-desc">@rmg.Description</p>
+
+                    <div class="rmg-screens-grid">
+                        @foreach (var sc in rmg.Screenshots)
+                        {
+                            <figure class="rmg-screen-card">
+                                <div class="media-preview-wrap" @onclick="() => OpenLightbox(sc.Image)" role="button" tabindex="0" title="@(Site.Language == "pl" ? "Kliknij, aby powiększyć w galerii" : "Click to view in full gallery")">
+                                    <img src="@sc.Image" alt="@sc.Title" loading="lazy" width="540" height="1080" />
+                                    <span class="zoom-badge"><Icon Name="zoom" Size="14" /></span>
+                                </div>
+                                <figcaption class="australia-screen-caption">
+                                    <strong class="australia-caption-title">@sc.Title</strong>
+                                    <span class="australia-caption-text">@sc.Caption</span>
+                                </figcaption>
+                            </figure>
+                        }
+                    </div>
+
+                    <div class="rmg-links">
+                        <a class="project-link" href="@rmg.Url" target="_blank" rel="noopener">
+                            <Icon Name="github" Size="16" /> @rmg.UrlLabel
+                        </a>
+                        <a class="project-link" href="@rmg.WebsiteUrl" target="_blank" rel="noopener">
+                            <Icon Name="web" Size="16" /> @rmg.WebsiteLabel
+                        </a>
+                    </div>
+
+                    <ul class="chips small" style="margin-top: 18px;">
+                        @foreach (var tag in rmg.Tags)
+                        {
+                            <li>@tag</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </section>
+    }
+
     <!-- Lightbox Gallery Modal -->
     <ImageLightbox IsOpen="_lightboxOpen" 
                    Images="_lightboxItems" 
@@ -404,6 +464,14 @@
                     sc.Image,
                     sc.Title,
                     sc.Caption));
+            }
+        }
+
+        if (Content.Games.RetroMultiGames is not null)
+        {
+            foreach (var sc in Content.Games.RetroMultiGames.Screenshots)
+            {
+                _lightboxItems.Add(new LightboxItem(sc.Image, $"Retro Multi Games – {sc.Title}", sc.Caption));
             }
         }
     }

@@ -1020,6 +1020,64 @@
       "infoCardBadge": "Symulacja ALife",
       "infoCardDescription": "Kompleksowa symulacja sztucznego życia (ALife) modelująca historyczną katastrofę inwazji królików z 1859 roku w Australii. Roślinność, roślinożercy i drapieżniki wchodzą w emergentne interakcje w zamkniętym cyklu troficznym na proceduralnej wyspie. Projekt przepisano z Borland C++ (2005) do nowoczesnego standardu C++20 i silnika Raylib 5.5."
     },
+    "retroMultiGames": {
+      "title": "Retro Multi Games",
+      "badge": "TypeScript & Phaser / Android i przeglądarka",
+      "description": "Kilka prostych gier retro w jednej aplikacji, z grafiką w stylu Amigi 1200. Gra się w przeglądarce albo na Androidzie, a aplikacja sama pobiera nowe wersje gier. Kolejne gry dochodzą po kolei.",
+      "url": "https://github.com/DavIT-Futures/RetroMultiGames",
+      "urlLabel": "Zobacz kod na GitHubie",
+      "playUrl": "https://rmg.davit.com.pl/graj/",
+      "playLabel": "Graj w przeglądarce",
+      "apkUrl": "https://github.com/DavIT-Futures/RetroMultiGames/releases/latest/download/RetroMultiGames.apk",
+      "apkLabel": "Pobierz na Androida",
+      "websiteUrl": "https://rmg.davit.com.pl/",
+      "websiteLabel": "Strona projektu",
+      "tags": [
+        "TypeScript",
+        "Phaser 4",
+        "Vite",
+        "Capacitor",
+        "Android 8+",
+        "Grafika w stylu Amigi 1200"
+      ],
+      "screenshots": [
+        {
+          "image": "img/games/rmg/ekran-tytulowy.webp",
+          "title": "Ekran tytułowy",
+          "caption": "Wybór sześciu gier i joystick w okularach, który przechyla się za palcem."
+        },
+        {
+          "image": "img/games/rmg/kolko-i-krzyzyk.webp",
+          "title": "Kółko i krzyżyk",
+          "caption": "Partia z komputerem na czterech poziomach. Mistrz nie przegrywa nigdy, więc remis z nim to już sukces."
+        },
+        {
+          "image": "img/games/rmg/snake.webp",
+          "title": "Snake",
+          "caption": "Klasyczny wąż sterowany przesunięciem palca. Z każdym jabłkiem jest dłuższy i szybszy."
+        },
+        {
+          "image": "img/games/rmg/kret.webp",
+          "title": "Kret",
+          "caption": "Ucieczka przed trzema łasicami w losowanych tunelach. Cebula je przepędza, a kopiec zagradza im drogę."
+        },
+        {
+          "image": "img/games/rmg/gomoku.webp",
+          "title": "Gomoku",
+          "caption": "Pięć w rzędzie na planszy 13 na 13. Przytrzymaj palec, żeby wycelować, i puść, żeby postawić znak."
+        },
+        {
+          "image": "img/games/rmg/klocki.webp",
+          "title": "Klocki",
+          "caption": "Spadające klocki układane w pełne rzędy. Co dziesięć rzędów gra przyspiesza."
+        },
+        {
+          "image": "img/games/rmg/poslizg.webp",
+          "title": "Poślizg",
+          "caption": "Wyścigi małych samochodzików z trzema rywalami na dziesięciu trasach, od łąki po Księżyc."
+        }
+      ]
+    },
     "dlc": {
       "badge": "FAN-MADE DLC",
       "title": "Fan-Made DLC: 2 Nowe Cywilizacje – Polska i Japonia",
