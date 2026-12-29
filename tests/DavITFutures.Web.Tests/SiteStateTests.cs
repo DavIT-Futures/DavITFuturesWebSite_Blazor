@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using DavITFutures.Web.Services;
 using Microsoft.JSInterop;
 using Xunit;
@@ -290,5 +291,25 @@ public class SiteStateTests
         Assert.Null(state.ErrorMessage);
         Assert.Equal(1, changedCount);
         Assert.Equal(["davit.getTheme", "davit.getLanguage", "davit.setLanguage"], js.InvokedIdentifiers);
+    }
+
+    [Fact]
+    public async Task SetLanguageAsync_WhenJsonIsMalformed_ThrowsJsonExceptionAndSetsErrorMessageWhenContentIsNull()
+    {
+        using var handler = new StubHttpMessageHandler("{malformed");
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://davitfutures.test/") };
+        var js = new RecordingJsRuntime();
+        var state = new SiteState(http, js);
+        var changedCount = 0;
+        state.Changed += () => changedCount++;
+
+        await Assert.ThrowsAnyAsync<JsonException>(() => state.SetLanguageAsync("pl"));
+
+        Assert.Null(state.Content);
+        Assert.Equal("en", state.Language);
+        Assert.NotNull(state.ErrorMessage);
+        Assert.Contains("pl", state.ErrorMessage);
+        Assert.Equal(1, changedCount);
+        Assert.Null(js.LastIdentifier);
     }
 }
